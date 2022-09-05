@@ -5,3 +5,4 @@ DevWorld 3 is a Minecraft Forge Mod that is designed to be an easy way to create
 ## Categories
 
 [Using DevWorld 3](https://github.com/FireBall1725/DevWorld3/wiki/Using-DevWorld-3)
+[Configuration](https://github.com/FireBall1725/DevWorld3/wiki/Configuration)
