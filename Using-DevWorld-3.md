@@ -25,5 +25,6 @@ dependencies {
 }
 ```
 
-**Note: ** Replace `X.Y.Z` with the release version of the mod which can be found [here](https://github.com/FireBall1725/DevWorld3/releases)
+**Note:** Replace `X.Y.Z` with the release version of the mod which can be found [here](https://github.com/FireBall1725/DevWorld3/releases)
+
 Example: `v0.0.5` would be `ca.fireball1725.devworld:DevWorld3-1.19.2:0.0.5:client`
