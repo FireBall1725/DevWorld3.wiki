@@ -23,3 +23,5 @@ This mod also supports pulling a default configuration from online. To use this 
 ```
 
 Then set an environmental variable on your computer with the name `DEVWORLD_CONFIG` with the value being the URL of your json file.
+
+The online configuration will not override the local toml configuration, if you add the `DEVWORLD_CONFIG` option after the toml has been generated, delete the local toml and restart and it will generate new config using the online configuration.
