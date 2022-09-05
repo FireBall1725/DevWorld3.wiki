@@ -1,9 +1,3 @@
-# Using DevWorld3
-
-
-
-## Installing
-
 Like all minecraft mods, this mod can be installed by dropping it into the mods folder, however this mod was not designed to be used this way, or included in packs. This mod was designed to be included into your gradle environment so you can use it while debugging the mod that you are developing.
 
 To use this mod with gradle, make the following changes to your `build.gradle` file:
