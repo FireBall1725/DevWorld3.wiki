@@ -1,12 +1,25 @@
-Currently DevWorld 3 does not have any configuration, but with it is a planned feature
+DevWorld 3 (version 0.0.6+) supports configuration of the dev world.
 
-This is all a work in progress, but current plans will include the following things that can be configured:
-* Auto import settings from external url
-* Flat world generator string
-* Fixed time option, enable and choose which time
-* Configure gamerule settings
-* Disable / Enable bonus starting chest
+On the mods first launch, a configuration file called `devworld-client.toml` will be generated and stored in the configuration folder. This config can be edited like any other mod configuration.
 
-Currently the following things are not being considered:
-* Structure override list
-* World generator settings, Currently only planning to support the FlatWorld Generator
+This mod also supports pulling a default configuration from online. To use this feature, create a json file with the following fields and change their values to the values that you would like in your dev world:
+```json
+{
+  "game_rules": {
+    "rule_disable_raids": true,
+    "rule_do_insomnia": false,
+    "rule_daylight": false,
+    "daylight_time": 6000,
+    "rule_weather_cycle": false,
+    "rule_dofiretick": false,
+    "rule_mobgriefing": false,
+    "rule_domobspawning": true
+  },
+  "world_config": {
+    "bonus_chest": false,
+    "world_generation_preset": "minecraft:bedrock,3*minecraft:stone,116*minecraft:sandstone;minecraft:desert"
+  }
+}
+```
+
+Then set an environmental variable on your computer with the name `DEVWORLD_CONFIG` with the value being the URL of your json file.
