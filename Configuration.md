@@ -1,27 +1,48 @@
-DevWorld 3 (version 0.0.6+) supports configuration of the dev world.
+DevWorld 3 reads one JSON file, `config/devworld.json`. The first launch writes it with the defaults, so you can open it and edit it. Every key is optional; anything you leave out keeps its default.
 
-On the mods first launch, a configuration file called `devworld-client.toml` will be generated and stored in the configuration folder. This config can be edited like any other mod configuration.
-
-This mod also supports pulling a default configuration from online. To use this feature, create a json file with the following fields and change their values to the values that you would like in your dev world:
 ```json
 {
-  "game_rules": {
-    "rule_disable_raids": true,
-    "rule_do_insomnia": false,
-    "rule_daylight": false,
-    "daylight_time": 6000,
-    "rule_weather_cycle": false,
-    "rule_dofiretick": false,
-    "rule_mobgriefing": false,
-    "rule_domobspawning": true
-  },
   "world_config": {
+    "world_name": "DevWorld",
+    "world_generation_preset": "minecraft:bedrock,3*minecraft:stone,116*minecraft:sandstone;minecraft:desert",
     "bonus_chest": false,
-    "world_generation_preset": "minecraft:bedrock,3*minecraft:stone,116*minecraft:sandstone;minecraft:desert"
+    "game_mode": "creative",
+    "difficulty": "normal",
+    "seed": 0,
+    "generate_structures": false,
+    "allow_commands": true,
+    "time_of_day": 6000
+  },
+  "game_rules": {
+    "doDaylightCycle": false,
+    "doWeatherCycle": false,
+    "doFireTick": false,
+    "mobGriefing": false,
+    "doMobSpawning": true,
+    "disableRaids": true,
+    "doInsomnia": false
   }
 }
 ```
 
-Then set an environmental variable on your computer with the name `DEVWORLD_CONFIG` with the value being the URL of your json file.
+### World settings
 
-The online configuration will not override the local toml configuration, if you add the `DEVWORLD_CONFIG` option after the toml has been generated, delete the local toml and restart and it will generate new config using the online configuration.
+- `world_name` is the folder the dev world is saved in.
+- `world_generation_preset` is a flat world preset string, in the same format as the flat world screen.
+- `game_mode` is `survival`, `creative`, `adventure` or `spectator`.
+- `difficulty` is `peaceful`, `easy`, `normal` or `hard`.
+- `time_of_day` is the time the world is set to when it opens. It only applies while `doDaylightCycle` is off.
+
+### Game rules
+
+`game_rules` takes any vanilla game rule by its in-game name, and rules added by other mods work too. A wrong name or a wrong value type is logged and skipped.
+
+From Minecraft 26.1 the rules were renamed, so the names above are translated for you. `disableRaids` becomes `raids` with the value flipped. The new names work as well.
+
+Older config files used keys like `rule_daylight` and `daylight_time`. They are still read and rewritten with the new names.
+
+### Shared defaults
+
+Set the `DEVWORLD_CONFIG` environment variable to the URL of a JSON file in the same format, and it is used as the defaults for everyone who sets it. Your local `config/devworld.json` still wins over it. The title screen shows a green line in the top left when the external file loaded, and a red one when it did not.
+
+To pick up a changed external file, delete `config/devworld.json` and launch again, so it is written fresh.

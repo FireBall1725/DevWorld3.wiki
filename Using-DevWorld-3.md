@@ -1,24 +1,44 @@
-Like all minecraft mods, this mod can be installed by dropping it into the mods folder, however this mod was not designed to be used this way, or included in packs. This mod was designed to be included into your gradle environment so you can use it while debugging the mod that you are developing.
+DevWorld 3 is meant for your dev environment, not for modpacks. Add it to the run of the mod you are developing so you can test it in a flat world with one click.
 
-To use this mod with gradle, make the following changes to your `build.gradle` file:
+## Versions
 
-In the `repositories { }` section add the following:
-```java
+There is one jar per loader and Minecraft version:
+
+| Minecraft | Fabric | Forge | NeoForge |
+|-----------|--------|-------|----------|
+| 1.19.2    | yes    | yes   |          |
+| 1.20.1    | yes    | yes   |          |
+| 1.21.1    | yes    |       | yes      |
+| 26.1      | yes    |       | yes      |
+| 26.2      | yes    |       | yes      |
+| 26.3      | yes    |       | yes      |
+
+Fabric needs Fabric API. The jars are also on [Modrinth](https://modrinth.com/mod/fgQpIsgp) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/243748), and every release is on the [releases page](https://github.com/FireBall1725/DevWorld3/releases).
+
+## Adding it to your Gradle project
+
+Add the Maven repository in the `repositories { }` section:
+
+```groovy
 repositories {
     maven {
-        name "Blame Jared"
-        url "https://maven.blamejared.com"
+        name = "Blame Jared"
+        url = "https://maven.blamejared.com"
     }
 }
 ```
 
-In the `dependencies { }` section add the following:
-```java
+Then depend on the jar for your loader and version in `dependencies { }`. The artifact is `DevWorld3-{loader}-{minecraft version}` and the version is the release, for example `26.10.0`:
+
+```groovy
 dependencies {
-    runtimeOnly fg.deobf("ca.fireball1725.devworld:DevWorld3-1.19.2:X.Y.Z:client")
+    // Fabric (Loom)
+    modLocalRuntime "ca.fireball1725.devworld:DevWorld3-fabric-1.21.1:26.10.0"
+    // NeoForge (ModDevGradle)
+    runtimeOnly "ca.fireball1725.devworld:DevWorld3-neoforge-1.21.1:26.10.0"
+    // Forge (ForgeGradle)
+    runtimeOnly fg.deobf("ca.fireball1725.devworld:DevWorld3-forge-1.20.1:26.10.0")
 }
 ```
 
-**Note:** Replace `X.Y.Z` with the release version of the mod which can be found [here](https://github.com/FireBall1725/DevWorld3/releases)
-
-Example: `v0.0.5` would be `ca.fireball1725.devworld:DevWorld3-1.19.2:0.0.5:client`
+Pick the loader and version that match your run. Versions are written `year.month.revision`, so `26.10.0` is the first release of October 2026.
