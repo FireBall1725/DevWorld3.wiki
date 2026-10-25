@@ -37,7 +37,9 @@ DevWorld 3 reads one JSON file, `config/devworld.json`. The first launch writes 
 
 `game_rules` takes any vanilla game rule by its in-game name, and rules added by other mods work too. A wrong name or a wrong value type is logged and skipped.
 
-From Minecraft 26.1 the rules were renamed, so the names above are translated for you. `disableRaids` becomes `raids` with the value flipped. The new names work as well.
+From Minecraft 26.1 the rules were renamed. Most of the names above are translated for you, and `disableRaids` becomes `raids` with the value flipped. The new names work as well.
+
+The full list, with defaults and example values, is on the [Game Rules](https://github.com/FireBall1725/DevWorld3/wiki/Game-Rules) page.
 
 Older config files used keys like `rule_daylight` and `daylight_time`. They are still read and rewritten with the new names.
 

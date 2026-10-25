@@ -7,3 +7,5 @@ DevWorld 3 is a Minecraft mod for Fabric, Forge and NeoForge that creates a deve
 [Using DevWorld 3](https://github.com/FireBall1725/DevWorld3/wiki/Using-DevWorld-3)
 
 [Configuration](https://github.com/FireBall1725/DevWorld3/wiki/Configuration)
+
+[Game Rules](https://github.com/FireBall1725/DevWorld3/wiki/Game-Rules)
