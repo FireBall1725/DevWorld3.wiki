@@ -13,7 +13,7 @@ There is one jar per loader and Minecraft version:
 | 26.2      | yes    |       | yes      |
 | 26.3      | yes    |       | yes      |
 
-Fabric needs Fabric API. The jars are also on [Modrinth](https://modrinth.com/mod/fgQpIsgp) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/243748), and every release is on the [releases page](https://github.com/FireBall1725/DevWorld3/releases).
+Fabric needs Fabric API. The jars are also on [Modrinth](https://modrinth.com/mod/FGQpIsgp) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/243748), and every release is on the [releases page](https://github.com/FireBall1725/DevWorld3/releases).
 
 ## Adding it to your Gradle project
 
